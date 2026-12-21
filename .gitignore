@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.sqlite3
+staticfiles/
+media/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+node_modules/
+build/
+.dart_tool/
