@@ -1,0 +1,4 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block main %}
+{% for s in sections %}{% if s.on %}{% with "website/home/"|add:s.key|add:".html" as part %}{% include part %}{% endwith %}{% endif %}{% endfor %}
+{% endblock %}

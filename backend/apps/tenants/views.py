@@ -25,6 +25,8 @@ from .models import Branch, Restaurant
 from .serializers import (
     BranchAccessSerializer,
     BranchSerializer,
+    ModulesSerializer,
+    OwnerPasswordSerializer,
     RestaurantSerializer,
     RootRestaurantCreateSerializer,
     RootRestaurantUpdateSerializer,
@@ -97,6 +99,43 @@ class RootRestaurantViewSet(AuditMixin, mixins.ListModelMixin, mixins.RetrieveMo
         log_action(AuditLog.Action.ACTION, request=request, instance=restaurant, description="Changed branch access",
                    changes=serializer.validated_data)
         return self._respond(restaurant)
+
+    @extend_schema(request=ModulesSerializer, responses=RestaurantSerializer)
+    @action(detail=True, methods=["post"])
+    def modules(self, request, pk=None):
+        """Turn modules on for this restaurant on top of its plan, e.g. its website."""
+        restaurant = self.get_object()
+        serializer = ModulesSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        old = set(restaurant.extra_modules or [])
+        restaurant.extra_modules = sorted(set(serializer.validated_data["extra_modules"]))
+        restaurant.save(update_fields=["extra_modules", "updated_at"])
+        if "website" in restaurant.extra_modules and "website" not in old:
+            from apps.website.models import Website
+
+            Website.for_restaurant(restaurant)  # ready for Root to choose its theme and domain
+        log_action(AuditLog.Action.ACTION, request=request, instance=restaurant, description="Changed extra modules",
+                   changes={"from": sorted(old), "to": restaurant.extra_modules})
+        return self._respond(restaurant)
+
+    @extend_schema(request=OwnerPasswordSerializer, responses=None)
+    @action(detail=True, methods=["post"], url_path="owner-password")
+    def owner_password(self, request, pk=None):
+        """Give the owner a new password (when they forgot it)."""
+        restaurant = self.get_object()
+        if not restaurant.owner_id:
+            raise ValidationError("This restaurant has no owner account.")
+        serializer = OwnerPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        owner = restaurant.owner
+        owner.set_password(serializer.validated_data["password"])
+        owner.save(update_fields=["password"])
+        from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
+
+        for token in OutstandingToken.objects.filter(user=owner):  # sign the old sessions out
+            BlacklistedToken.objects.get_or_create(token=token)
+        log_action(AuditLog.Action.ACTION, request=request, instance=restaurant, description="Reset owner password")
+        return Response(status=204)
 
     @extend_schema(request=ChangePlanSerializer, responses=RestaurantSerializer)
     @action(detail=True, methods=["post"], url_path="change-plan")

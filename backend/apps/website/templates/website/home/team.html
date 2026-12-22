@@ -1,0 +1,8 @@
+{% load website_tags %}{% if team %}
+<section class="w-section w-team-band w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"Meet the team" }}</h2></div>
+    {% include "website/_team.html" %}
+  </div>
+</section>
+{% endif %}

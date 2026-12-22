@@ -1,0 +1,6 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"Gallery" }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ L|w:"Gallery" }}</h1></div></section>
+<div class="w-wrap"><div class="w-gallery" data-gallery>{% for g in images %}<figure class="w-reveal"><a href="{% thumb g.image 1600 %}" data-lb data-caption="{{ g.caption }}">{% img g.image 600 g.caption %}</a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div></div>
+{% endblock %}

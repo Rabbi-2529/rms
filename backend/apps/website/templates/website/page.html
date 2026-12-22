@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ title }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ title }}</h1></div></section>
+<div class="w-wrap w-split w-about">
+  {% if p.image %}<div class="w-split-img">{% img p.image 800 %}</div>{% endif %}
+  <div class="w-text">{{ body|simple_text }}</div>
+</div>
+{% endblock %}

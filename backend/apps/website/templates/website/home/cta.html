@@ -1,0 +1,5 @@
+{% load website_tags %}{% if order_url %}
+<section class="w-cta w-reveal">
+  <div class="w-wrap"><h2>{{ L|w:"Hungry? Order online for pickup or delivery." }}</h2><a class="w-btn w-btn-light" href="{{ order_url }}">{{ L|w:"Order now" }}</a></div>
+</section>
+{% endif %}

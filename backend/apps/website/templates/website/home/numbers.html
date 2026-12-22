@@ -1,0 +1,5 @@
+{% if numbers %}
+<section class="w-numbers w-reveal">
+  <div class="w-wrap w-numbers-in">{% for n in numbers %}<div class="w-number"><strong data-count>{{ n.value }}</strong><span>{{ n.label }}</span></div>{% endfor %}</div>
+</section>
+{% endif %}

@@ -6,11 +6,15 @@ from apps.core.models import TimeStampedModel
 
 
 def _default_currency():
-    return settings.RMS["DEFAULT_CURRENCY"]
+    from apps.core.models import PlatformSettings
+
+    return PlatformSettings.get().default_currency or settings.RMS["DEFAULT_CURRENCY"]
 
 
 def _default_timezone():
-    return settings.TIME_ZONE
+    from apps.core.models import PlatformSettings
+
+    return PlatformSettings.get().default_timezone or settings.TIME_ZONE
 
 
 class Restaurant(TimeStampedModel):
@@ -41,6 +45,9 @@ class Restaurant(TimeStampedModel):
     extra_user_limit = models.PositiveIntegerField(
         default=0, help_text="Users allowed on top of the plan limit."
     )
+    extra_modules = models.JSONField(
+        default=list, blank=True, help_text="Modules Root turned on for this restaurant on top of its plan (e.g. website)."
+    )
 
     class Meta:
         ordering = ["name"]
@@ -67,8 +74,12 @@ class Restaurant(TimeStampedModel):
         plan = self.plan
         return list(plan.modules) if plan else []
 
+    def modules(self):
+        """Plan modules + the ones Root turned on for this restaurant."""
+        return sorted(set(self.plan_modules()) | set(self.extra_modules or []))
+
     def has_module(self, module):
-        return module in self.plan_modules()
+        return module in self.modules()
 
     def subscription_is_usable(self):
         sub = getattr(self, "subscription", None)

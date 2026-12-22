@@ -6,7 +6,7 @@ from apps.subscriptions.models import BillingCycle, Plan
 from apps.subscriptions.serializers import SubscriptionSerializer
 from apps.subscriptions.services import start_subscription
 from apps.users.models import User
-from apps.users.roles import Role
+from apps.users.roles import ALL_MODULES, Role
 
 from .models import Branch, Restaurant
 
@@ -48,16 +48,18 @@ class RestaurantSerializer(serializers.ModelSerializer):
     owner = OwnerSummarySerializer(read_only=True)
     subscription = SubscriptionSerializer(read_only=True)
     usage = serializers.SerializerMethodField()
+    modules = serializers.ListField(child=serializers.CharField(), read_only=True,
+                                    help_text="Plan modules + the ones Root turned on")
 
     class Meta:
         model = Restaurant
         fields = [
             "id", "name", "slug", "owner", "email", "phone", "address", "currency", "timezone", "vat_number",
             "is_active", "suspended_reason", "can_create_branch", "extra_branch_limit", "extra_user_limit",
-            "subscription", "usage", "created_at", "updated_at",
+            "extra_modules", "modules", "subscription", "usage", "created_at", "updated_at",
         ]
         read_only_fields = ["id", "slug", "owner", "is_active", "suspended_reason", "can_create_branch",
-                            "extra_branch_limit", "extra_user_limit", "subscription", "usage",
+                            "extra_branch_limit", "extra_user_limit", "extra_modules", "subscription", "usage",
                             "created_at", "updated_at"]
 
     def get_usage(self, obj) -> dict:
@@ -68,8 +70,8 @@ class RootRestaurantUpdateSerializer(RestaurantSerializer):
     """Root may edit everything except status (use suspend / activate)."""
 
     class Meta(RestaurantSerializer.Meta):
-        read_only_fields = ["id", "slug", "owner", "is_active", "suspended_reason", "subscription", "usage",
-                            "created_at", "updated_at"]
+        read_only_fields = ["id", "slug", "owner", "is_active", "suspended_reason", "extra_modules", "subscription",
+                            "usage", "created_at", "updated_at"]
 
 
 class OwnerInputSerializer(serializers.Serializer):
@@ -136,6 +138,19 @@ class BranchAccessSerializer(serializers.Serializer):
     can_create_branch = serializers.BooleanField(required=False)
     extra_branch_limit = serializers.IntegerField(min_value=0, required=False)
     extra_user_limit = serializers.IntegerField(min_value=0, required=False)
+
+
+class ModulesSerializer(serializers.Serializer):
+    extra_modules = serializers.ListField(child=serializers.ChoiceField(choices=ALL_MODULES), allow_empty=True,
+                                          help_text="Modules to turn on for this restaurant on top of its plan")
+
+
+class OwnerPasswordSerializer(serializers.Serializer):
+    password = serializers.CharField(write_only=True, style={"input_type": "password"})
+
+    def validate_password(self, value):
+        validate_password(value)
+        return value
 
 
 class SuspendSerializer(serializers.Serializer):

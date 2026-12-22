@@ -1,0 +1,9 @@
+{% load website_tags %}<section class="w-section w-reveal">
+  <div class="w-wrap w-visit">
+    <div><h2>{{ L|w:"Come and visit us" }}</h2>
+      {% if status %}<p><span class="w-open big {% if status.open %}on{% endif %}">{% if status.open %}{{ L|w:"Open now" }}{% else %}{{ L|w:"Closed now" }}{% endif %}</span>{% if status.today %} <small>{{ status.today }}</small>{% endif %}</p>{% endif %}
+      {% if address %}<p>{{ address|linebreaksbr }}</p>{% endif %}{% if phone %}<p><a class="w-btn" href="tel:{{ phone }}">{% icon "phone" %} {{ phone }}</a></p>{% endif %}
+      <h3>{{ L|w:"Opening hours" }}</h3>{% include "website/_hours.html" %}</div>
+    {% if site.map_url %}<iframe class="w-map tall" src="{{ site.map_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ L|w:'Map' }}"></iframe>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{% load static website_tags %}<!DOCTYPE html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>{{ r.name }}</title>
+<link rel="stylesheet" href="{% static 'website/site.css' %}">
+<style>:root{--primary:{{ look.primary }};--accent:{{ look.accent }};--bg:{{ look.background }};--surface:{{ look.surface }};--text:{{ look.text }};--radius:{{ look.radius }}px}</style>
+</head><body class="font-{{ look.font }} w-soon"><main>
+{% if logo %}<img src="{{ logo }}" alt="" class="w-soon-logo">{% endif %}
+<h1>{{ r.name }}</h1><p class="w-kicker">{{ L|w:"Coming soon" }}</p><p>{{ L|w:"Our website is being prepared. Please visit again soon." }}</p>
+{% if order_url %}<p><a class="w-btn w-btn-primary" href="{{ order_url }}">{{ L|w:"Order online" }}</a></p>{% endif %}
+{% if phone %}<p><a href="tel:{{ phone }}">{{ phone }}</a></p>{% endif %}
+</main></body></html>

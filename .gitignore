@@ -13,3 +13,10 @@ htmlcov/
 node_modules/
 build/
 .dart_tool/
+.claude/
+
+# encrypted backups (manage.py backup)
+backups/
+*.rmsbak
+deploy/.env
+deploy/certs/

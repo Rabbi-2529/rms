@@ -1,0 +1,17 @@
+name: rms_shared
+description: "Sign-in, server connection, storage and look shared by the ThingBD Flutter apps."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

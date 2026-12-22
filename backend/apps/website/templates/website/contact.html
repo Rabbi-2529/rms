@@ -1,0 +1,30 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"Contact" }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ L|w:"Contact" }}</h1></div></section>
+<div class="w-wrap w-contact">
+  <div class="w-contact-info">
+    {% if address %}<p class="w-ci">{% icon "pin" %} {{ address|linebreaksbr }}</p>{% endif %}
+    {% if phone %}<p class="w-ci">{% icon "phone" %} <a href="tel:{{ phone }}">{{ phone }}</a></p>{% endif %}
+    {% if email %}<p class="w-ci">{% icon "mail" %} <a href="mailto:{{ email }}">{{ email }}</a></p>{% endif %}
+    <h3>{{ L|w:"Opening hours" }}</h3>{% include "website/_hours.html" %}
+    {% if site.map_url %}<iframe class="w-map" src="{{ site.map_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>{% endif %}
+  </div>
+  {% if site.contact_form %}
+  <div class="w-card-box">
+    <h2>{{ L|w:"Send us a message" }}</h2>
+    {% if sent %}<p class="w-ok">✓ {{ L|w:"Thank you! We will get back to you soon." }}</p>{% else %}
+    <form method="post" class="w-form" novalidate>{% csrf_token %}
+      <label>{{ L|w:"Your name" }}<input name="name" value="{{ form.name }}" maxlength="100" required>{% if errors.name %}<span class="w-err">{{ errors.name }}</span>{% endif %}</label>
+      <div class="w-row">
+        <label>{{ L|w:"Phone" }}<input name="phone" type="tel" value="{{ form.phone }}" maxlength="30">{% if errors.phone %}<span class="w-err">{{ errors.phone }}</span>{% endif %}</label>
+        <label>{{ L|w:"Email" }}<input name="email" type="email" value="{{ form.email }}" maxlength="254">{% if errors.email %}<span class="w-err">{{ errors.email }}</span>{% endif %}</label>
+      </div>
+      <label>{{ L|w:"Message" }}<textarea name="message" rows="5" maxlength="2000" required>{{ form.message }}</textarea>{% if errors.message %}<span class="w-err">{{ errors.message }}</span>{% endif %}</label>
+      <input name="website" class="w-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="w-btn w-btn-primary">{{ L|w:"Send" }}</button>
+    </form>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

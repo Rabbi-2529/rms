@@ -1,0 +1,8 @@
+{% load website_tags %}{% if featured %}
+<section class="w-section w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"Our favourites" }}</h2><a href="{{ base }}/menu/">{{ L|w:"Full menu" }} {% icon "arrow" 16 %}</a></div>
+    <div class="w-cards">{% for i in featured %}{% include "website/_item.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}

@@ -31,15 +31,18 @@ class UserProfileSerializer(serializers.ModelSerializer):
     modules = serializers.SerializerMethodField()
     has_pin = serializers.SerializerMethodField()
     is_root = serializers.BooleanField(read_only=True)
+    employee_id = serializers.SerializerMethodField(help_text="Own employee profile (HRM self-service), if any")
+    reports = serializers.SerializerMethodField(help_text="Reports this user can open (plan and role), for the Reports menu")
 
     class Meta:
         model = User
         fields = [
             "id", "username", "email", "first_name", "last_name", "phone",
-            "role", "role_display", "is_root", "restaurant", "branch", "modules", "has_pin",
+            "role", "role_display", "is_root", "restaurant", "branch", "modules", "has_pin", "employee_id", "reports",
+            "language",
         ]
         read_only_fields = ["id", "username", "role", "role_display", "is_root", "restaurant", "branch",
-                            "modules", "has_pin"]
+                            "modules", "has_pin", "employee_id", "reports"]
 
     def get_restaurant(self, obj) -> dict | None:
         if not obj.restaurant_id:
@@ -55,6 +58,19 @@ class UserProfileSerializer(serializers.ModelSerializer):
     def get_modules(self, obj) -> list[str]:
         return obj.allowed_modules()
 
+    def get_employee_id(self, obj) -> int | None:
+        if not obj.restaurant_id or not obj.restaurant.has_module("hrm"):
+            return None
+        emp = getattr(obj, "employee", None)  # reverse one-to-one from hrm.Employee
+        return emp.id if emp else None
+
+    def get_reports(self, obj) -> list[dict]:
+        if not obj.restaurant_id or "reports" not in obj.allowed_modules():
+            return []
+        from apps.reports.services import available
+
+        return [{"key": x["key"], "label": x["label"], "group": x["group"]} for x in available(obj)]
+
     def get_has_pin(self, obj) -> bool:
         return bool(obj.pos_pin)
 
@@ -69,6 +85,12 @@ class RMSTokenObtainPairSerializer(TokenObtainPairSerializer):
         return token
 
     def validate(self, attrs):
+        # sign in with the email instead of the username (when exactly one account has it)
+        name = (attrs.get("username") or "").strip()
+        if "@" in name:
+            found = list(User.objects.filter(email__iexact=name).values_list("username", flat=True)[:2])
+            if len(found) == 1:
+                attrs["username"] = found[0]
         data = super().validate(attrs)
         ensure_can_login(self.user)
         data["user"] = UserProfileSerializer(self.user).data
@@ -143,7 +165,7 @@ class UserSerializer(serializers.ModelSerializer):
         fields = [
             "id", "username", "email", "first_name", "last_name", "phone",
             "role", "role_display", "branch", "branch_name", "is_active",
-            "last_login", "date_joined", "password",
+            "last_login", "date_joined", "password", "language",
         ]
         read_only_fields = ["id", "is_active", "last_login", "date_joined"]
 

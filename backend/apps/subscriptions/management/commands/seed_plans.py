@@ -28,7 +28,7 @@ PLANS = [
         "code": "enterprise", "name": "Enterprise", "sort_order": 4,
         "description": "Unlimited branches and users, every module.",
         "max_branches": None, "max_users": None,
-        "modules": ["oms", "inventory", "accounts", "hrm", "crm", "reports"],
+        "modules": ["oms", "inventory", "accounts", "hrm", "crm", "reports", "api"],
         "price_monthly": Decimal("499.00"), "price_yearly": Decimal("4990.00"), "trial_days": 0,
     },
 ]
