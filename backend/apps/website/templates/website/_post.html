@@ -1,0 +1,11 @@
+{% load website_tags %}<a class="w-post" href="{{ base }}/news/{{ p.slug }}/">
+  <div class="w-post-img">{% if p.image %}{% img p.image 600 %}{% else %}<span class="w-post-art" aria-hidden="true">{% if p.kind == "event" %}{% icon "calendar" 40 %}{% else %}{% icon "news" 40 %}{% endif %}</span>{% endif %}
+    {% if p.kind == "event" and p.starts_at %}<time class="w-date" datetime="{{ p.starts_at|date:'c' }}"><b>{{ p.starts_at|date:"j" }}</b>{{ p.starts_at|date:"M" }}</time>{% endif %}</div>
+  <div class="w-post-body">
+    <span class="w-tag">{% if p.kind == "event" %}{{ L|w:"Event" }}{% else %}{{ L|w:"News" }}{% endif %}</span>
+    <h3>{% tr p "title" %}</h3>
+    {% if p.kind == "event" and p.starts_at %}<p class="w-post-when">{% icon "clock" 15 %} {{ p.starts_at|date:"D j M, H:i" }}{% if p.place %} <span class="w-dot">·</span> {% icon "pin" 15 %} {{ p.place }}{% endif %}</p>
+    {% else %}<p class="w-post-when">{{ p.published_on|date:"j M Y" }}</p>{% endif %}
+    {% tr p "summary" as sm %}{% if sm %}<p>{{ sm }}</p>{% endif %}
+  </div>
+</a>

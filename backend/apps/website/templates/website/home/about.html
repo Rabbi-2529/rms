@@ -1,0 +1,12 @@
+{% load website_tags %}{% if about_text %}
+<section class="w-section w-about-strip w-reveal">
+  <div class="w-wrap w-split">
+    {% if site.about_image %}<div class="w-split-img">{% img site.about_image 800 %}</div>{% endif %}
+    <div>
+      <h2>{% if about_title %}{{ about_title }}{% else %}{{ L|w:"About us" }}{% endif %}</h2>
+      <div class="w-text">{{ about_text|simple_text|truncatewords_html:70 }}</div>
+      <a class="w-link" href="{{ base }}/about/">{{ L|w:"Read more" }} {% icon "arrow" 16 %}</a>
+    </div>
+  </div>
+</section>
+{% endif %}

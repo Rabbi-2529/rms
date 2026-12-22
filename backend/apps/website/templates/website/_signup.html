@@ -1,0 +1,14 @@
+{% load website_tags %}<section class="w-signup w-reveal" id="signup">
+  <div class="w-wrap w-signup-in">
+    <div><h2>{{ L|w:"Get offers by SMS" }}</h2><p>{{ L|w:"Be the first to hear about new dishes and offers." }}</p></div>
+    {% if signup_state == "ok" %}<p class="w-ok">{{ L|w:"You are on the list. Thank you!" }}</p>{% else %}
+    <form method="post" action="{{ base }}/signup/" class="w-signup-form">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <input name="name" maxlength="150" placeholder="{{ L|w:'Your name' }}" aria-label="{{ L|w:'Your name' }}" autocomplete="name">
+      <input name="phone" type="tel" inputmode="tel" maxlength="20" required placeholder="{{ L|w:'Your phone number' }}" aria-label="{{ L|w:'Your phone number' }}" autocomplete="tel">
+      <input name="website" class="w-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="w-btn w-btn-light">{{ L|w:"Join" }}</button>
+      {% if signup_state == "bad" %}<p class="w-err">{{ L|w:"Please give a phone number." }}</p>{% endif %}
+    </form>{% endif %}
+  </div>
+</section>

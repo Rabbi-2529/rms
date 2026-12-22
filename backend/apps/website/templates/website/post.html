@@ -1,0 +1,20 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ title }} · {{ r.name }}{% endblock %}
+{% block og_title %}{{ title }}{% endblock %}
+{% block schema %}<script type="application/ld+json">{{ post_schema|safe }}</script>{% endblock %}
+{% block main %}
+<article>
+  <section class="w-page-head w-post-head"><div class="w-wrap">
+    <p class="w-kicker">{% if p.kind == "event" %}{{ L|w:"Event" }}{% else %}{{ L|w:"News" }}{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {% if p.kind == "event" and p.starts_at %}<p class="w-post-meta">{% icon "calendar" %} <b>{{ L|w:"When" }}:</b> {{ p.starts_at|date:"l j F Y, H:i" }}{% if p.ends_at %} – {{ p.ends_at|date:"H:i" }}{% endif %}{% if p.place %}<br>{% icon "pin" %} <b>{{ L|w:"Where" }}:</b> {{ p.place }}{% endif %}</p>
+    {% else %}<p class="w-post-meta">{{ p.published_on|date:"j F Y" }}</p>{% endif %}
+    {% if summary %}<p class="w-lead">{{ summary }}</p>{% endif %}
+  </div></section>
+  <div class="w-wrap w-post-main">
+    {% if p.image %}<div class="w-post-hero">{% img p.image 1200 title "" "(max-width: 900px) 100vw, 860px" True %}</div>{% endif %}
+    <div class="w-text">{{ body|simple_text }}</div>
+    <p><a class="w-link" href="{{ base }}/news/">← {{ L|w:"Back to news" }}</a></p>
+  </div>
+</article>
+{% endblock %}

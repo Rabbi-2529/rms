@@ -1,0 +1,11 @@
+{% load website_tags %}<article class="w-item{% if not i.available %} off{% endif %}" data-item="{{ i.id }}" data-name="{{ i.name|lower }} {{ i.description|lower }}" tabindex="0">
+  {% if i.ribbon %}<em class="w-ribbon">{{ i.ribbon }}</em>{% endif %}
+  {% if i.image %}<div class="w-item-img">{% img i.image 400 i.name "" "(max-width: 600px) 50vw, 300px" %}</div>{% endif %}
+  <div class="w-item-body">
+    <div class="w-item-top"><h3>{{ i.name }}</h3>{% if site.show_prices %}<span class="w-price">{% if i.variants %}{% if i.low != i.high %}<small>{{ L|w:"from" }}</small> {% endif %}{{ i.low|price }}{% else %}{{ i.price|price }}{% endif %} <small>{{ r.currency }}</small></span>{% endif %}</div>
+    {% if i.description %}<p>{{ i.description }}</p>{% endif %}
+    {% if i.tag_list %}<div class="w-tags">{% for t in i.tag_list %}<span>{{ t.label }}</span>{% endfor %}</div>{% endif %}
+    {% if i.variants and site.show_prices %}<div class="w-sizes">{% for v in i.variants %}<span>{{ v.name }} <b>{{ v.price|price }}</b></span>{% endfor %}</div>{% endif %}
+    {% if not i.available %}<span class="w-sold">{{ L|w:"Sold out" }}</span>{% endif %}
+  </div>
+</article>

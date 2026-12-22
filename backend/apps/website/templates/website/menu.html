@@ -1,0 +1,36 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"Menu" }} · {{ r.name }}{% endblock %}
+{% block schema %}{% if cats %}<script type="application/ld+json">{{ menu_schema|safe }}</script>{% endif %}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ L|w:"Menu" }}</h1></div></section>
+{% if cats %}
+<div class="w-menu-bar" data-menu-bar>
+  <div class="w-wrap w-menu-bar-in">
+    <label class="w-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+      <input type="search" data-menu-search placeholder="{{ L|w:'Search the menu' }}" aria-label="{{ L|w:'Search the menu' }}"></label>
+    <nav class="w-tabs" aria-label="{{ L|w:'Menu' }}">{% for c in cats %}<a href="#cat-{{ c.id }}" data-tab="cat-{{ c.id }}">{{ c.name }}</a>{% endfor %}</nav>
+  </div>
+</div>
+{% endif %}
+<div class="w-wrap w-menu">
+  {% if popular %}<section class="w-menu-cat w-popular" data-cat>
+    <h2>{{ L|w:"Popular dishes" }}</h2>
+    <div class="w-slider w-carousel" data-slider><div class="w-slides">{% for i in popular %}<div class="w-slide">{% include "website/_item.html" %}</div>{% endfor %}</div>
+      <button type="button" class="w-slide-btn prev" data-dir="-1" aria-label="{{ L|w:'Previous' }}">‹</button>
+      <button type="button" class="w-slide-btn next" data-dir="1" aria-label="{{ L|w:'Next' }}">›</button></div>
+  </section>{% endif %}
+  {% for c in cats %}
+  <section class="w-menu-cat" id="cat-{{ c.id }}" data-cat>
+    <div class="w-cat-head"><h2>{{ c.name }}</h2><span>{{ c.items|length }}</span></div>
+    <div class="w-menu-list">{% for i in c.items %}{% include "website/_item.html" %}{% endfor %}</div>
+  </section>
+  {% empty %}<p class="w-empty">{{ L|w:"The menu is being updated." }}</p>{% endfor %}
+  <p class="w-empty" data-no-match hidden>{{ L|w:"No dishes match your search." }}</p>
+  {% if order_url %}<p class="w-center"><a class="w-btn w-btn-primary" href="{{ order_url }}">{{ L|w:"Order online" }}</a></p>{% endif %}
+</div>
+<dialog class="w-dish" data-dish aria-label="{{ L|w:'Menu' }}">
+  <button type="button" class="w-popup-x" data-dish-close aria-label="{{ L|w:'Close' }}">×</button>
+  <div class="w-dish-body"></div>
+  {% if order_url %}<div class="w-dish-foot"><a class="w-btn w-btn-primary" href="{{ order_url }}">{% icon "bag" %} {{ L|w:"Order online" }}</a></div>{% endif %}
+</dialog>
+{% endblock %}

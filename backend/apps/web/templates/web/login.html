@@ -1,0 +1,42 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="login-page">
+  <div class="login-card">
+    <label class="lang-switch login-lang" title="Language"><svg class="lang-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="lang-select" aria-label="Language"></select></label>
+    <div class="login-brand">{% if platform_logo %}<img class="brand-logo big" src="{{ platform_logo }}" alt="">{% else %}<span class="brand-mark">{{ platform_name|slice:":1"|upper }}</span>{% endif %}<div><strong translate="no">{{ platform_name }}</strong><small>Restaurant Management System</small></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="password" type="button">Password</button>
+      <button class="tab" data-mode="pin" type="button">POS PIN</button>
+    </div>
+    <form id="login-form" autocomplete="on">
+      <div class="field">
+        <label for="username">Email or username</label>
+        <input id="username" name="username" required autocomplete="username" autofocus>
+      </div>
+      <div class="field" data-for="password">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+      </div>
+      <div class="field" data-for="pin" hidden>
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" placeholder="4–6 digits">
+      </div>
+      <p class="form-error" id="login-error" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="login-btn">Sign in</button>
+    </form>
+    <p class="muted small center"><a href="#" id="forgot">Forgot password?</a></p>
+    {% if demo_logins %}
+    <section class="demo-box" aria-labelledby="demo-title">
+      <div class="demo-head"><strong id="demo-title">Try the demo</strong><span>Pick a role to fill in the sign-in, then press Sign in.</span></div>
+      {% for d in demo_logins %}
+      <button type="button" class="demo-row" data-demo="{{ d.key }}" data-user="{{ d.email }}" data-pass="{{ d.password }}" title="{{ d.note }}">
+        <span class="demo-role">{{ d.label }}</span>
+        <span class="demo-cred"><span translate="no">{{ d.email }}</span><span translate="no">{{ d.password }}</span></span>
+        <span class="demo-use">Use</span>
+      </button>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

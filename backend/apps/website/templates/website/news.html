@@ -1,0 +1,11 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"News & events" }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ L|w:"News & events" }}</h1></div></section>
+<div class="w-wrap w-section">
+  {% if events %}<h2>{{ L|w:"Upcoming events" }}</h2><div class="w-posts">{% for p in events %}{% include "website/_post.html" %}{% endfor %}</div>{% endif %}
+  {% if posts %}<h2 class="w-gap">{{ L|w:"Latest news" }}</h2><div class="w-posts">{% for p in posts %}{% include "website/_post.html" %}{% endfor %}</div>
+  {% elif not events %}<p class="w-empty">{{ L|w:"No news yet." }}</p>{% endif %}
+</div>
+{% if can_signup %}{% include "website/_signup.html" %}{% endif %}
+{% endblock %}

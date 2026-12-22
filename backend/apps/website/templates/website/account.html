@@ -1,0 +1,102 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"My account" }} · {{ r.name }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap">
+  <h1>{% if step == "home" %}{% if me.name %}{{ L|w:"Hello" }}, {{ me.name }}{% else %}{{ L|w:"My account" }}{% endif %}{% else %}{{ L|w:"Sign in" }}{% endif %}</h1>
+  <p>{% if step == "home" %}{{ me.phone }}{% else %}{{ L|w:"See your orders, order again in one tap, and use your points and coupons." }}{% endif %}</p>
+</div></section>
+
+{% if step != "home" %}
+<div class="w-wrap w-acc-sign">
+  <div class="w-card-box">
+    {% if step == "phone" %}
+    <form method="post" class="w-form">{% csrf_token %}
+      <input type="hidden" name="action" value="send">
+      <label>{{ L|w:"Your phone number" }}
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="01XXXXXXXXX" value="{{ phone }}" autofocus></label>
+      {% if error %}<p class="w-err">{{ error }}</p>{% endif %}
+      <button class="w-btn w-btn-primary">{{ L|w:"Send me a code" }}</button>
+      <p class="w-hint">{{ L|w:"We send a 6-digit code by SMS. No password needed." }}</p>
+    </form>
+    {% else %}
+    <form method="post" class="w-form">{% csrf_token %}
+      <input type="hidden" name="action" value="verify"><input type="hidden" name="phone" value="{{ phone }}">
+      <p class="w-hint">{{ L|w:"We sent a code to" }} <b>{{ phone }}</b>.</p>
+      {% if test_code %}<p class="w-test">{{ L|w:"Test mode (no SMS account yet): your code is" }} <b>{{ test_code }}</b></p>{% endif %}
+      <label>{{ L|w:"Code" }}
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus class="w-code"></label>
+      {% if error %}<p class="w-err">{{ error }}</p>{% endif %}
+      <button class="w-btn w-btn-primary">{{ L|w:"Sign in" }}</button>
+    </form>
+    <form method="post" class="w-again">{% csrf_token %}<input type="hidden" name="action" value="send"><input type="hidden" name="phone" value="{{ phone }}">
+      <button class="w-linkbtn">{{ L|w:"Send a new code" }}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+{% else %}
+<div class="w-wrap w-acc">
+  <aside class="w-acc-side">
+    {% if loyalty %}<div class="w-points">
+      <span>{{ L|w:"Your points" }}</span>
+      <strong>{{ me.points }}</strong>
+      {% if me.tier %}<em>{{ me.tier.name }}</em>{% endif %}
+      <small>{{ L|w:"Worth" }} {{ worth|price }} {{ r.currency }}{% if me.points < min_redeem %} · {{ L|w:"Use them from" }} {{ min_redeem }}{% endif %}</small>
+      {% if points_log %}<ul class="w-points-log">{% for p in points_log %}<li><span>{{ p.created_at|date:"j M" }} · {{ p.get_kind_display }}</span><b class="{% if p.points < 0 %}minus{% endif %}">{% if p.points > 0 %}+{% endif %}{{ p.points }}</b></li>{% endfor %}</ul>{% endif %}
+      <p class="w-hint">{{ L|w:"Ask to pay with your points when you order or pay at the restaurant." }}</p>
+    </div>{% endif %}
+
+    <div class="w-card-box" id="profile">
+      <h2>{{ L|w:"Your details" }}</h2>
+      {% if saved %}<p class="w-ok small">{{ L|w:"Saved." }}</p>{% endif %}
+      <form method="post" class="w-form">{% csrf_token %}<input type="hidden" name="action" value="profile">
+        <label>{{ L|w:"Your name" }}<input name="name" maxlength="150" autocomplete="name" value="{{ me.name }}"></label>
+        <label>{{ L|w:"Delivery address" }}<textarea name="address" rows="2" maxlength="500" autocomplete="street-address">{{ me.address }}</textarea></label>
+        <label class="w-check"><input type="checkbox" name="offers" {% if me.marketing_opt_in %}checked{% endif %}> {{ L|w:"Send me offers by SMS" }}</label>
+        <button class="w-btn">{{ L|w:"Save" }}</button>
+      </form>
+      <form method="post" class="w-again">{% csrf_token %}<input type="hidden" name="action" value="logout"><button class="w-linkbtn">{{ L|w:"Sign out" }}</button></form>
+    </div>
+  </aside>
+
+  <div class="w-acc-main">
+    {% if coupons %}<section>
+      <h2>{{ L|w:"Your coupons" }}</h2>
+      <div class="w-coupons">{% for c in coupons %}<div class="w-coupon">
+        <div><b>{% if c.discount_type == "percent" %}{{ c.value|price }}%{% else %}{{ c.value|price }} {{ r.currency }}{% endif %}</b><span>{{ c.name }}</span>
+          {% if c.min_order %}<small>{{ L|w:"Orders from" }} {{ c.min_order|price }}</small>{% endif %}{% if c.ends_on %}<small>{{ L|w:"Until" }} {{ c.ends_on|date:"j M Y" }}</small>{% endif %}</div>
+        <code>{{ c.code }}</code>
+        {% if track %}<a class="w-btn w-btn-primary" href="{{ track }}?coupon={{ c.code|urlencode }}">{{ L|w:"Use it" }}</a>{% endif %}
+      </div>{% endfor %}</div>
+    </section>{% endif %}
+
+    {% if pending %}<section>
+      <h2>{{ L|w:"On the way to the restaurant" }}</h2>
+      <ul class="w-orders">{% for w in pending %}<li class="w-order-row"><div><b>{{ w.code }}</b><span>{{ w.created_at|date:"j M, H:i" }}</span></div>
+        <span class="w-total">{{ w.total|price }} {{ r.currency }}</span><a class="w-btn" href="{{ track }}{{ w.ref }}/">{{ L|w:"Follow" }}</a></li>{% endfor %}</ul>
+    </section>{% endif %}
+
+    <section id="orders">
+      <h2>{{ L|w:"Your orders" }}</h2>
+      {% if rated == "1" %}<p class="w-ok small">{{ L|w:"Thank you for rating!" }}</p>{% endif %}
+      {% if orders %}<ul class="w-orders">{% for o in orders %}<li class="w-order-row">
+        <div class="w-order-main">
+          <div class="w-order-top"><b>#{{ o.number }}</b><span>{{ o.when|date:"j M Y" }} · {{ o.branch }}</span>
+            {% if o.rating %}<span class="w-stars" aria-label="{{ o.rating }}/5">{{ o.rating|stars }}</span>{% endif %}</div>
+          <p>{{ o.summary }}</p>
+          {% if o.can_rate %}<details class="w-rate"><summary>{% icon "star" 15 %} {{ L|w:"Rate this order" }}</summary>
+            <form method="post" class="w-form">{% csrf_token %}<input type="hidden" name="action" value="rate"><input type="hidden" name="order" value="{{ o.id }}">
+              <div class="w-star-pick">{% for n in "54321" %}<input type="radio" name="rating" value="{{ n }}" id="r{{ o.id }}-{{ n }}" required><label for="r{{ o.id }}-{{ n }}" title="{{ n }}">★</label>{% endfor %}</div>
+              <textarea name="comment" rows="2" maxlength="1000" placeholder="{{ L|w:'Anything to tell us?' }}"></textarea>
+              <button class="w-btn w-btn-primary">{{ L|w:"Send" }}</button></form></details>{% endif %}
+        </div>
+        <span class="w-total">{{ o.total|price }} {{ r.currency }}</span>
+        {% if track and o.can_reorder %}<a class="w-btn" href="{{ track }}?reorder={{ o.id }}">{% icon "bag" 16 %} {{ L|w:"Order again" }}</a>{% endif %}
+      </li>{% endfor %}</ul>
+      {% else %}<p class="w-empty small">{{ L|w:"No orders yet." }}{% if track %} <a href="{{ track }}">{{ L|w:"Order online" }}</a>{% endif %}</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

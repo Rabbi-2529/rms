@@ -22,6 +22,7 @@ from apps.core.exceptions import PlanLimitExceeded
 from apps.core.mixins import TenantScopedMixin
 from apps.core.models import AuditLog
 
+from . import demo
 from .models import User
 from .roles import ALL_MODULES, ROLE_MODULES, USER_ADMIN_ROLES, Role, manageable_roles
 from .serializers import (
@@ -114,10 +115,17 @@ class MeView(generics.RetrieveUpdateAPIView):
     def get_object(self):
         return self.request.user
 
+    def perform_update(self, serializer):
+        email = serializer.validated_data.get("email")
+        if email is not None and email != self.request.user.email:
+            demo.guard(self.request.user)
+        super().perform_update(serializer)
+
 
 class ChangePasswordView(APIView):
     @extend_schema(request=ChangePasswordSerializer, responses={204: None})
     def post(self, request):
+        demo.guard(request.user)
         serializer = ChangePasswordSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         request.user.set_password(serializer.validated_data["new_password"])
@@ -232,6 +240,9 @@ class UserViewSet(TenantScopedMixin, AuditMixin, mixins.ListModelMixin, mixins.R
 
     def perform_update(self, serializer):
         self._ensure_can_manage(serializer.instance)
+        user, data = serializer.instance, serializer.validated_data
+        if any(k in data and data[k] != getattr(user, k) for k in ("username", "email", "is_active")):
+            demo.guard(user)
         super().perform_update(serializer)
 
     @action(detail=True, methods=["post"])
@@ -250,6 +261,7 @@ class UserViewSet(TenantScopedMixin, AuditMixin, mixins.ListModelMixin, mixins.R
     def deactivate(self, request, pk=None):
         user = self.get_object()
         self._ensure_can_manage(user)
+        demo.guard(user)
         if user.is_active:
             user.is_active = False
             user.save(update_fields=["is_active"])
@@ -261,6 +273,7 @@ class UserViewSet(TenantScopedMixin, AuditMixin, mixins.ListModelMixin, mixins.R
     def reset_password(self, request, pk=None):
         user = self.get_object()
         self._ensure_can_manage(user)
+        demo.guard(user)
         serializer = AdminResetPasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user.set_password(serializer.validated_data["password"])
@@ -273,6 +286,7 @@ class UserViewSet(TenantScopedMixin, AuditMixin, mixins.ListModelMixin, mixins.R
     def set_pin(self, request, pk=None):
         user = self.get_object()
         self._ensure_can_manage(user)
+        demo.guard(user)
         serializer = SetPinSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user.set_pos_pin(serializer.validated_data["pin"])

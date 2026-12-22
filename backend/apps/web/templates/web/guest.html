@@ -1,0 +1,19 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="g-page">
+  <header class="g-head">
+    <div class="g-title"><strong id="g-restaurant">Menu</strong><small id="g-table">Loading…</small></div>
+    <label class="lang-switch" title="Language"><svg class="lang-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="lang-select" aria-label="Language"></select></label>
+  </header>
+  <nav class="g-cats" id="g-cats" aria-label="Categories"></nav>
+  <main id="g-main"><div class="loading">Loading…</div></main>
+  <section id="g-mine" class="g-mine" hidden></section>
+  <div class="g-actions" id="g-actions" hidden>
+    <button type="button" class="g-call" data-call="waiter"><span aria-hidden="true">🙋</span> <span>Call waiter</span></button>
+    <button type="button" class="g-call" data-call="bill"><span aria-hidden="true">🧾</span> <span>Ask for the bill</span></button>
+  </div>
+  <button type="button" class="g-cartbar" id="g-cartbar" hidden></button>
+</div>
+<div class="g-sheet-back" id="g-back" hidden></div>
+<div class="g-sheet" id="g-sheet" role="dialog" aria-modal="true" hidden></div>
+{% endblock %}

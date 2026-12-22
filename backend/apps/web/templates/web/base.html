@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en" class="{{ platform_look }}">
+<head>
+  {% if platform_tint %}<style>html.tint-logo{ {{ platform_tint }} }</style>{% endif %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ platform_name }}</title>
+  <script>/* hide the page until Bangla text is in place (i18n.js shows it) */
+  try { var l = localStorage.getItem("rms_lang") || (JSON.parse(localStorage.getItem("rms_user") || "null") || {}).language;
+    if (l && l !== "en") { document.documentElement.lang = l; document.documentElement.classList.add("i18n-wait");
+      setTimeout(function () { document.documentElement.classList.remove("i18n-wait"); }, 3000); } } catch (e) {}</script>
+  {% if page != "login" and page != "guest" and page != "shop" and page != "landing" %}<link rel="stylesheet" href="{% static 'web/vendor/select2.min.css' %}">
+  <link rel="stylesheet" href="{% static 'web/vendor/dataTables.dataTables.min.css' %}">
+  <link rel="stylesheet" href="{% static 'web/vendor/flatpickr.min.css' %}">{% endif %}
+  <link rel="stylesheet" href="{% static 'web/css/app.css' %}">
+  {% if platform_logo %}<link rel="icon" href="{{ platform_logo }}">{% endif %}
+</head>
+<body data-page="{{ page }}" class="{{ layout }}">
+{% block body %}{% endblock %}
+<div id="toasts" aria-live="polite"></div>
+{% if page != "login" and page != "guest" and page != "shop" and page != "landing" %}<script src="{% static 'web/vendor/jquery.min.js' %}"></script>
+<script src="{% static 'web/vendor/select2.min.js' %}"></script>
+<script src="{% static 'web/vendor/dataTables.min.js' %}"></script>
+<script src="{% static 'web/vendor/flatpickr.min.js' %}"></script>{% endif %}
+<script type="module" src="{% static 'web/js/' %}{{ script }}"></script>
+</body>
+</html>

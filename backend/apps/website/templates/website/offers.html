@@ -1,0 +1,11 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"Offers" }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head w-offers-head"><div class="w-wrap"><h1>{{ L|w:"Offers" }}</h1>
+  <p>{{ L|w:"Offers apply by themselves when your order qualifies." }}</p></div></section>
+<section class="w-section"><div class="w-wrap">
+  {% if offers %}<div class="w-offers">{% for o in offers %}{% include "website/_offer.html" %}{% endfor %}</div>
+  {% else %}<p class="w-empty">{{ L|w:"No offers right now. Please check again soon." }}</p>{% endif %}
+</div></section>
+{% if can_signup %}{% include "website/_signup.html" %}{% endif %}
+{% endblock %}

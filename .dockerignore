@@ -1,0 +1,15 @@
+.git
+.claude
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/venv
+backend/.env
+backend/db.sqlite3
+backend/media
+backend/staticfiles
+backend/backups
+deploy/.env
+deploy/certs
+tools
+*.rmsbak

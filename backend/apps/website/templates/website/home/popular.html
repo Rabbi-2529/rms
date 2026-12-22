@@ -1,0 +1,12 @@
+{% load website_tags %}{% if popular %}
+<section class="w-section w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><div><h2>{{ L|w:"Popular dishes" }}</h2><p class="w-sub">{{ L|w:"Most ordered this month" }}</p></div><a href="{{ base }}/menu/">{{ L|w:"Full menu" }} {% icon "arrow" 16 %}</a></div>
+    <div class="w-slider w-carousel" data-slider>
+      <div class="w-slides">{% for i in popular %}<div class="w-slide">{% include "website/_item.html" %}</div>{% endfor %}</div>
+      <button type="button" class="w-slide-btn prev" data-dir="-1" aria-label="{{ L|w:'Previous' }}">‹</button>
+      <button type="button" class="w-slide-btn next" data-dir="1" aria-label="{{ L|w:'Next' }}">›</button>
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -26,6 +26,13 @@ class User(AbstractUser):
     )
     pos_pin = models.CharField(max_length=128, blank=True, help_text="Hashed PIN for quick POS login.")
 
+    class Language(models.TextChoices):
+        ENGLISH = "en", "English"
+        BANGLA = "bn", "বাংলা"
+
+    language = models.CharField(max_length=5, choices=Language.choices, default=Language.ENGLISH,
+                                help_text="Language of the web and app screens, reports and emails for this person.")
+
     objects = UserManager()
 
     class Meta:
@@ -42,10 +49,10 @@ class User(AbstractUser):
         return bool(self.pos_pin) and check_password(raw_pin, self.pos_pin)
 
     def allowed_modules(self):
-        """Modules this user can open = plan modules ∩ role modules."""
+        """Modules this user can open = (plan + Root-given modules) ∩ role modules."""
         if self.is_root or not self.restaurant_id:
             return []
-        plan_modules = set(self.restaurant.plan_modules())
+        plan_modules = set(self.restaurant.modules())
         return sorted(m for m in ROLE_MODULES.get(self.role, set()) if m in plan_modules)
 
     def clean(self):

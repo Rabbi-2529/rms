@@ -1,0 +1,16 @@
+{% load website_tags %}<section class="w-hero{% if slides or site.hero_image or site.hero_video %} has-img{% endif %}{% if slides|length > 1 %} is-slider{% endif %}" {% if slides|length > 1 %}data-hero-slider{% endif %}>
+  {% if site.hero_video %}<div class="w-hero-img w-hero-video"><video autoplay muted loop playsinline preload="metadata" {% if slides %}poster="{% thumb slides.0.image 1600 %}"{% elif site.hero_image %}poster="{% thumb site.hero_image 1600 %}"{% endif %}><source src="{{ site.hero_video.url }}"></video></div>
+  {% elif slides %}<div class="w-hero-img">{% for sl in slides %}<div class="w-hero-slide{% if forloop.first %} on{% endif %}" data-title="{% tr sl 'title' %}" data-text="{% tr sl 'text' %}">{% img sl.image 1600 "" "" "100vw" forloop.first %}</div>{% endfor %}</div>
+  {% elif site.hero_image %}<div class="w-hero-img">{% img site.hero_image 1600 "" "" "100vw" True %}</div>{% endif %}
+  <div class="w-wrap w-hero-text">
+    <p class="w-kicker">{{ L|w:"Welcome" }}</p>
+    {% with first=slides.0 %}<h1 data-hero-title data-default="{{ hero_title }}">{% if first and not site.hero_video %}{% tr first "title" as t1 %}{{ t1|default:hero_title }}{% else %}{{ hero_title }}{% endif %}</h1>
+    <p class="w-lead" data-hero-text data-default="{{ hero_text }}">{% if first and not site.hero_video %}{% tr first "text" as x1 %}{{ x1|default:hero_text }}{% else %}{{ hero_text }}{% endif %}</p>{% endwith %}
+    <div class="w-actions">
+      {% if order_url %}<a class="w-btn w-btn-primary" href="{{ order_url }}">{{ L|w:"Order online" }}</a>{% endif %}
+      <a class="w-btn" href="{{ base }}/menu/">{{ L|w:"See the menu" }}</a>
+      {% if can_book %}<a class="w-btn" href="{{ base }}/book/">{{ L|w:"Book a table" }}</a>{% endif %}
+    </div>
+    {% if slides|length > 1 and not site.hero_video %}<div class="w-dots" role="tablist">{% for sl in slides %}<button type="button" data-go="{{ forloop.counter0 }}" class="{% if forloop.first %}on{% endif %}" aria-label="{{ forloop.counter }} / {{ slides|length }}"></button>{% endfor %}</div>{% endif %}
+  </div>
+</section>

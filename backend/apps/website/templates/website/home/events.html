@@ -1,0 +1,8 @@
+{% load website_tags %}{% if events or news %}
+<section class="w-section w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"News & events" }}</h2><a href="{{ base }}/news/">{{ L|w:"View" }} {% icon "arrow" 16 %}</a></div>
+    <div class="w-posts">{% for p in events %}{% include "website/_post.html" %}{% endfor %}{% for p in news %}{% include "website/_post.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}

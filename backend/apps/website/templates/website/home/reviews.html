@@ -1,0 +1,12 @@
+{% load website_tags %}{% if reviews %}
+<section class="w-section w-reviews w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"What our guests say" }}</h2>
+      <p class="w-rating"><b>{{ reviews.avg }}</b> <span class="w-stars" aria-hidden="true">{{ reviews.avg|stars }}</span> <small>{{ reviews.count }} {{ L|w:"reviews" }} · {{ L|w:"from guests who ordered" }}</small></p></div>
+    {% if reviews.items %}<div class="w-quotes">{% for q in reviews.items %}
+      <figure class="w-quote"><span class="w-stars" aria-label="{{ q.rating }}/5">{{ q.rating|stars }}</span>
+        <blockquote>“{{ q.comment }}”</blockquote>
+        <figcaption>{% if q.name %}{{ q.name }} · {% endif %}{{ q.when|date:"M Y" }}</figcaption></figure>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+{% endif %}

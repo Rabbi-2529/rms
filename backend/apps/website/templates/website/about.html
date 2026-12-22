@@ -1,0 +1,11 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{% if about_title %}{{ about_title }}{% else %}{{ L|w:"About us" }}{% endif %} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{% if about_title %}{{ about_title }}{% else %}{{ L|w:"About us" }}{% endif %}</h1></div></section>
+<div class="w-wrap w-split w-about">
+  {% if site.about_image %}<div class="w-split-img">{% img site.about_image 800 %}</div>{% endif %}
+  <div class="w-text">{{ about_text|simple_text }}</div>
+</div>
+{% if team %}<section class="w-section w-team-band"><div class="w-wrap"><div class="w-section-head"><h2>{{ L|w:"Meet the team" }}</h2></div>{% include "website/_team.html" %}</div></section>{% endif %}
+{% if gallery %}<div class="w-wrap w-section"><div class="w-gallery small" data-gallery>{% for g in gallery %}<figure><a href="{% thumb g.image 1600 %}" data-lb data-caption="{{ g.caption }}">{% img g.image 400 g.caption %}</a></figure>{% endfor %}</div></div>{% endif %}
+{% endblock %}

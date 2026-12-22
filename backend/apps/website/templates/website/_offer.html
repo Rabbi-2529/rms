@@ -1,0 +1,13 @@
+{% load website_tags %}<article class="w-offer{% if not o.running %} later{% endif %}">
+  <div class="w-offer-img">{% if o.image %}{% img o.image 600 "" "" "(max-width: 600px) 90vw, 400px" %}{% else %}<span class="w-offer-art" aria-hidden="true">{% icon "gift" 46 %}<b>{{ o.badge|default:o.summary }}</b></span>{% endif %}
+    {% if o.badge %}<em class="w-ribbon">{{ o.badge }}</em>{% endif %}</div>
+  <div class="w-offer-body">
+    <h3>{{ o.name }}</h3>
+    <p class="w-offer-sum">{{ o.summary }}</p>
+    {% if o.description %}<p>{{ o.description }}</p>{% endif %}
+    <p class="w-offer-when">{% icon "clock" 15 %} {{ o.when }}{% if not o.running %} · <b>{{ L|w:"Not running right now" }}</b>{% endif %}</p>
+    {% if o.running and o.ends_at %}<p class="w-countdown" data-ends="{{ o.ends_at }}" data-label="{{ L|w:'Ends in' }}" data-days="{{ L|w:'days' }}"></p>{% endif %}
+    {% if o.order %}<a class="w-btn w-btn-primary" href="{{ o.order }}">{{ L|w:"Order with this offer" }}</a>
+    {% elif o.running %}<p class="w-offer-hint">{{ L|w:"Ask our staff for this offer." }}</p>{% endif %}
+  </div>
+</article>

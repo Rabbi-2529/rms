@@ -1,0 +1,25 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/app/">{% if platform_logo %}<img class="brand-logo" src="{{ platform_logo }}" alt="">{% else %}<span class="brand-mark">{{ platform_name|slice:":1"|upper }}</span>{% endif %}<span class="brand-name" translate="no" data-platform-name>{{ platform_name }}</span></a>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <h1 id="page-title">{{ title }}</h1>
+      <div class="topbar-right">
+        <label class="branch-switch" id="branch-switch" hidden>
+          <span>Branch</span>
+          <select id="branch-select"></select>
+        </label>
+        <label class="lang-switch" title="Language"><svg class="lang-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="lang-select" aria-label="Language"></select></label>
+        <div class="user-chip" id="user-chip"></div>
+        <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>
+      </div>
+    </header>
+    <main id="content" class="content"><div class="loading">Loading…</div></main>
+  </div>
+</div>
+{% endblock %}

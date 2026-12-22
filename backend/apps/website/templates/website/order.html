@@ -1,0 +1,28 @@
+{% extends "website/base.html" %}{% load static website_tags %}
+{% block title %}{{ L|w:"Order online" }} · {{ r.name }}{% endblock %}
+{% block head %}<style>@import url("{% static 'web/css/app.css' %}") layer(order);</style>{% endblock %}
+{% block main %}
+<section class="w-page-head w-order-head">
+  <div class="w-wrap"><h1>{{ L|w:"Order online" }}</h1><p>{{ L|w:"Pick your food, choose pickup or delivery, and we start cooking." }}</p></div>
+</section>
+<section class="w-order">
+  <div class="g-page s-page" id="s-page" data-slug="{{ r.slug }}" data-base="{{ order_url }}" data-track="{{ order_url }}" data-ref="{{ ref }}" data-site="1"{% if me_json %} data-me="{{ me_json }}"{% endif %}{% if reorder_json %} data-reorder="{{ reorder_json }}"{% endif %}>
+    <header class="g-head">
+      <img class="s-logo" id="s-logo" alt="" hidden>
+      <div class="g-title"><strong id="s-name">{{ r.name }}</strong><small id="s-tagline"></small></div>
+    </header>
+    <div class="g-col">
+      <div id="s-top"></div>
+      <nav class="g-cats" id="g-cats" aria-label="{{ L|w:'Menu' }}"></nav>
+      <div id="g-main"><div class="loading">…</div></div>
+    </div>
+    <aside class="g-side" id="g-side" aria-label="{{ L|w:'Your basket' }}"></aside>
+    <footer class="s-foot" id="s-foot"></footer>
+    <button type="button" class="g-cartbar" id="g-cartbar" hidden></button>
+  </div>
+  <div class="g-sheet-back" id="g-back" hidden></div>
+  <div class="g-sheet" id="g-sheet" role="dialog" aria-modal="true" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+</section>
+<script type="module" src="{% static 'web/js/shop.js' %}"></script>
+{% endblock %}

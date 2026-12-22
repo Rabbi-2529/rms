@@ -1,0 +1,6 @@
+{% load website_tags %}<div class="w-team">{% for m in team %}
+  <figure class="w-member">
+    <div class="w-member-img">{% if m.photo %}{% img m.photo 400 m.name %}{% else %}<span aria-hidden="true">{{ m.name|slice:":1" }}</span>{% endif %}</div>
+    <figcaption><strong>{{ m.name }}</strong>{% tr m "role" as role %}{% if role %}<span>{{ role }}</span>{% endif %}{% tr m "bio" as bio %}{% if bio %}<p>{{ bio }}</p>{% endif %}</figcaption>
+  </figure>{% endfor %}
+</div>

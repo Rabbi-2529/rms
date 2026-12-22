@@ -1,0 +1,8 @@
+{% load website_tags %}{% if gallery %}
+<section class="w-section w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"Gallery" }}</h2><a href="{{ base }}/gallery/">{{ L|w:"View" }} {% icon "arrow" 16 %}</a></div>
+    <div class="w-gallery small" data-gallery>{% for g in gallery %}<figure><a href="{% thumb g.image 1600 %}" data-lb data-caption="{{ g.caption }}">{% img g.image 400 g.caption %}</a></figure>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}

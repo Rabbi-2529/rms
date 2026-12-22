@@ -1,0 +1,187 @@
+{% extends "web/base.html" %}
+{% block body %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-7h3M14 10l4 7M9 7h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M4 17a3 3 0 0 1 3-3h11M8 8h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10C19.5 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+<div class="lp">
+  <header class="lp-nav" id="lp-nav">
+    <div class="lp-wrap lp-nav-in">
+      <a class="lp-brand" href="/">{% if platform_logo %}<img class="brand-logo" src="{{ platform_logo }}" alt="">{% else %}<span class="lp-logo">{{ platform_name|slice:":1"|upper }}</span>{% endif %} <span translate="no">{{ platform_name }}</span></a>
+      <nav class="lp-links" aria-label="Main">
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a>
+      </nav>
+      <div class="lp-tools">
+        <label class="lang-switch lp-lang" title="Language"><svg class="lp-i" width="17" height="17" aria-hidden="true"><use href="#i-globe"/></svg><select id="lang-select" aria-label="Language"></select></label>
+        <a class="lp-signin" href="/app/login/" id="lp-signin">Sign in</a>
+        <a class="btn btn-primary lp-cta-sm" href="#signup">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero-in">
+      <div class="lp-hero-text">
+        <span class="lp-kicker">Restaurant software for Bangladesh</span>
+        <h1>Run your restaurant <em>from one place</em></h1>
+        <p class="lp-lead">POS and kitchen screens, QR table ordering, online orders and delivery riders, stock and recipes, accounts, staff and payroll, customers and loyalty — in Bangla and English, for every branch.</p>
+        <div class="lp-actions"><a class="btn btn-primary btn-lg" href="#signup">Start your free trial <svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-lg lp-ghost" href="#prices">See prices</a></div>
+        <ul class="lp-trust">
+          <li><svg class="lp-i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>No card needed</li>
+          <li><svg class="lp-i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Bangla and English</li>
+          <li><svg class="lp-i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Export your data any time</li>
+        </ul>
+        {% if demo_logins %}{% with d=demo_logins.0 %}
+        <div class="lp-demo" id="demo">
+          <div class="lp-demo-text"><b>Try the live demo</b><small>Sign in to a sample restaurant and look around. Cashier, waiter and chef are on the sign-in page.</small></div>
+          <dl class="lp-demo-cred">
+            <div><dt>Email</dt><dd translate="no">{{ d.email }}</dd></div>
+            <div><dt>Password</dt><dd translate="no">{{ d.password }}</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="/app/login/?demo={{ d.key }}">Open the demo <svg class="lp-i" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        {% endwith %}{% endif %}
+      </div>
+      <!-- a drawing of the app (not live data) -->
+      <div class="lp-shot" aria-hidden="true">
+        <div class="lp-win">
+          <div class="lp-win-bar"><i></i><i></i><i></i><span>Dashboard</span></div>
+          <div class="lp-win-body">
+            <div class="lp-kpis">
+              <div><small>Today's sales</small><b>৳ 48,250</b><em class="up">+12%</em></div>
+              <div><small>Orders</small><b>136</b><em class="up">+8%</em></div>
+              <div><small>Average bill</small><b>৳ 355</b><em>−2%</em></div>
+            </div>
+            <div class="lp-chart"><span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:44%"></span><span style="--h:70%"></span><span style="--h:62%"></span><span style="--h:86%"></span><span style="--h:74%"></span><span style="--h:95%"></span><span style="--h:68%"></span><span style="--h:58%"></span></div>
+            <div class="lp-rows">
+              <div><span class="lp-dot g"></span>Table 4 · Dine-in<b>৳ 1,240</b><em>Paid</em></div>
+              <div><span class="lp-dot o"></span>W-1042 · Delivery<b>৳ 860</b><em class="o">On the way</em></div>
+              <div><span class="lp-dot b"></span>Table 9 · QR order<b>৳ 540</b><em class="b">Cooking</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="lp-float lp-float-a"><svg class="lp-i" width="20" height="20"><use href="#i-qr"/></svg><span><b>New QR order</b><small>Table 9 · 3 dishes</small></span></div>
+        <div class="lp-float lp-float-b"><svg class="lp-i" width="20" height="20"><use href="#i-box"/></svg><span><b>Low stock</b><small>Chicken · 2 kg left</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-strip">
+    <div class="lp-wrap lp-strip-in">
+      <div><b>9</b><span>tools in one app</span></div>
+      <div><b>30+</b><span>ready reports</span></div>
+      <div><b>2</b><span>languages: Bangla and English</span></div>
+      <div><b>Any</b><span>phone, tablet or computer</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-head"><span class="lp-kicker">Features</span><h2>Everything a restaurant needs</h2><p>Start with the POS and turn on more when you grow. Every part shares the same menu, stock and customers.</p></div>
+      <div class="lp-features">
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-receipt"/></svg></span><h3>POS &amp; kitchen</h3><p>Fast billing with the keyboard, split and merge bills, kitchen tickets per station and a live kitchen screen.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-qr"/></svg></span><h3>QR &amp; online orders</h3><p>Guests order from the table or your own web shop, and pay with bKash, Nagad or card.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-bike"/></svg></span><h3>Delivery &amp; riders</h3><p>Delivery areas with fees, rider assignment and live order status for the guest.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-box"/></svg></span><h3>Stock &amp; recipes</h3><p>Every sale takes its ingredients out of stock. Purchases, transfers, wastage and low-stock alerts.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-book"/></svg></span><h3>Accounts</h3><p>Books post themselves from sales and purchases: profit and loss, balance sheet and VAT.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-users"/></svg></span><h3>Staff &amp; payroll</h3><p>Rosters, attendance from the phone, leave, and payslips worked out for you.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-heart"/></svg></span><h3>Customers &amp; loyalty</h3><p>Points, tiers, coupons, birthday offers and SMS campaigns. Guests rate their meal.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-globe"/></svg></span><h3>Website &amp; offers</h3><p>A beautiful restaurant website that takes orders, with buy-one-get-one, combos and happy hours.</p></article>
+        <article><span class="lp-fi"><svg width="22" height="22"><use href="#i-chart"/></svg></span><h3>Reports</h3><p>Sales, stock, food cost, staff and finance reports for each branch or all together, in Excel.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="lp-section lp-soft">
+    <div class="lp-wrap">
+      <div class="lp-head"><span class="lp-kicker">How it works</span><h2>Ready to sell today</h2></div>
+      <ol class="lp-steps">
+        <li><span>1</span><h3>Create your restaurant</h3><p>Pick a plan and sign up in a few minutes. The free trial starts at once.</p></li>
+        <li><span>2</span><h3>Add your menu and branches</h3><p>Add dishes with sizes and photos, or import them from Excel. Add your staff.</p></li>
+        <li><span>3</span><h3>Start taking orders</h3><p>Open the POS on any computer or tablet and print bills and kitchen tickets.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prices" class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-head"><span class="lp-kicker">Prices</span><h2>Simple prices, every plan with a free trial</h2></div>
+      <div class="seg lp-cycle" id="lp-cycle"><button data-c="monthly" class="active">Monthly</button><button data-c="yearly">Yearly</button><button data-c="lifetime">Lifetime</button></div>
+      <div class="lp-plans" id="lp-plans"><div class="loading">Loading…</div></div>
+    </div>
+  </section>
+
+  <section id="signup" class="lp-section lp-soft">
+    <div class="lp-wrap lp-signup-grid">
+      <div class="lp-signup-text">
+        <span class="lp-kicker">Free trial</span>
+        <h2>Start your free trial</h2>
+        <p class="lp-lead" id="lp-trial-note">Set up your restaurant in a few minutes.</p>
+        <ul class="lp-checks">
+          <li><svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>No card needed to start</li>
+          <li><svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>A setup guide walks you through the first steps</li>
+          <li><svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Bangla and English from the first day</li>
+          <li><svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Your data stays yours: export it any time</li>
+        </ul>
+      </div>
+      <div class="card lp-signup">
+        <form id="lp-form" class="form-grid" novalidate>
+          <div class="field full"><label for="f_restaurant_name">Restaurant name *</label><input id="f_restaurant_name" name="restaurant_name" required maxlength="150"></div>
+          <div class="field"><label for="f_owner_name">Your name *</label><input id="f_owner_name" name="owner_name" required maxlength="150" autocomplete="name"></div>
+          <div class="field"><label for="f_phone">Mobile *</label><input id="f_phone" name="phone" required placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+          <div class="field full"><label for="f_email">Email *</label><input id="f_email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="f_username">Username *</label><input id="f_username" name="username" required autocomplete="username"></div>
+          <div class="field"><label for="f_password">Password *</label><input id="f_password" name="password" type="password" required minlength="8" autocomplete="new-password"><span class="help">8 or more characters, not only numbers</span></div>
+          <div class="field full"><label for="f_plan">Plan *</label><select id="f_plan" name="plan"></select></div>
+          <div class="lp-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="full"><div class="notice danger" id="lp-error" hidden></div>
+            <button class="btn btn-primary btn-lg lp-submit" id="lp-submit" type="submit">Create my restaurant</button></div>
+        </form>
+        <p class="muted small" id="lp-closed" hidden>Sign-up is closed right now. Please contact us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="lp-section">
+    <div class="lp-wrap lp-faq-wrap">
+      <div class="lp-head"><span class="lp-kicker">Questions</span><h2>Common questions</h2></div>
+      <div class="lp-faq">
+        <details><summary>Do I need a card for the free trial?<svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Sign up, use every part of your plan during the trial, and pay only when you decide to keep it.</p></details>
+        <details><summary>Can my staff use it in Bangla?<svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Each person picks Bangla or English, and the pages your guests see (QR menu, online orders, website) can be in Bangla too.</p></details>
+        <details><summary>I have more than one branch. Does that work?<svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Each branch has its own menu prices, stock, staff and reports, and you see them all together. How many branches you can add depends on your plan.</p></details>
+        <details><summary>What do I need to run it?<svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A computer, tablet or phone with a web browser and an internet connection. A thermal printer is optional for bills and kitchen tickets.</p></details>
+        <details><summary>Can I take my data with me?<svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Your menu and every report download to Excel whenever you want.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-final">
+    <div class="lp-wrap lp-final-in">
+      <h2>Ready to make service faster?</h2>
+      <p>Start your free trial today. It takes a few minutes.</p>
+      <a class="btn btn-lg lp-final-btn" href="#signup">Start your free trial <svg class="lp-i" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-wrap lp-foot-in">
+      <div><a class="lp-brand lp-brand-foot" href="/">{% if platform_logo %}<img class="brand-logo" src="{{ platform_logo }}" alt="">{% else %}<span class="lp-logo">{{ platform_name|slice:":1"|upper }}</span>{% endif %} <span translate="no">{{ platform_name }}</span></a>
+        <p>Restaurant management for Bangladesh.</p></div>
+      <nav aria-label="Footer"><a href="#features">Features</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="/app/login/">Sign in</a></nav>
+    </div>
+    <div class="lp-wrap lp-copy">© <span translate="no">{{ platform_name }}</span></div>
+  </footer>
+</div>
+{% endblock %}

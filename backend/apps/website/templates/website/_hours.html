@@ -1,0 +1,1 @@
+{% load website_tags %}<table class="w-hours">{% for h in hours %}<tr><th>{{ L|w:h.day }}</th><td>{% if h.closed %}{{ L|w:"Closed" }}{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td></tr>{% endfor %}</table>

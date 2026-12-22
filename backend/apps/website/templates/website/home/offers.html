@@ -1,0 +1,12 @@
+{% load website_tags %}{% if offers %}
+<section class="w-section w-offer-band w-reveal">
+  <div class="w-wrap">
+    <div class="w-section-head"><h2>{{ L|w:"Today's offers" }}</h2><a href="{{ base }}/offers/">{{ L|w:"All offers" }} {% icon "arrow" 16 %}</a></div>
+    <div class="w-slider" data-slider>
+      <div class="w-slides">{% for o in offers|slice:":6" %}<div class="w-slide">{% include "website/_offer.html" %}</div>{% endfor %}</div>
+      {% if offers|length > 1 %}<button type="button" class="w-slide-btn prev" data-dir="-1" aria-label="{{ L|w:'Previous' }}">‹</button>
+      <button type="button" class="w-slide-btn next" data-dir="1" aria-label="{{ L|w:'Next' }}">›</button>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

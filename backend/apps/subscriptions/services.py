@@ -1,10 +1,11 @@
 """Subscription business rules: start, change plan, invoice, pay, expire."""
 from datetime import timedelta
 
-from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
+
+from apps.core.models import PlatformSettings
 
 from .models import BillingCycle, Invoice, Subscription, period_end
 
@@ -30,7 +31,7 @@ def issue_invoice(restaurant, plan, cycle, period_start=None):
     return Invoice.objects.create(
         restaurant=restaurant, plan=plan, billing_cycle=cycle, amount=plan.price_for(cycle),
         period_start=period_start, period_end=period_end(period_start, cycle),
-        due_date=period_start + timedelta(days=settings.RMS["SUBSCRIPTION_GRACE_DAYS"]),
+        due_date=period_start + timedelta(days=PlatformSettings.get().grace_days),
     )
 
 
@@ -62,6 +63,17 @@ def mark_invoice_paid(invoice, method="", reference=""):
     sub.status = Subscription.Status.ACTIVE
     sub.save()
     return invoice
+
+
+@transaction.atomic
+def extend_subscription(restaurant, days):
+    """Root gives extra days for free (a goodwill extension or a deal paid outside the system)."""
+    sub = Subscription.objects.select_for_update().get(restaurant=restaurant)
+    sub.current_period_end = max(sub.current_period_end, timezone.now()) + timedelta(days=days)
+    if sub.status != Subscription.Status.TRIAL:
+        sub.status = Subscription.Status.ACTIVE
+    sub.save()
+    return sub
 
 
 @transaction.atomic

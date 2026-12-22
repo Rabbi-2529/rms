@@ -1,0 +1,30 @@
+{% extends "website/base.html" %}{% load website_tags %}
+{% block title %}{{ L|w:"Book a table" }} · {{ r.name }}{% endblock %}
+{% block main %}
+<section class="w-page-head"><div class="w-wrap"><h1>{{ L|w:"Book a table" }}</h1></div></section>
+<div class="w-wrap w-contact">
+  <div class="w-card-box">
+    {% if done %}<p class="w-ok">✓ {{ L|w:"Thank you! We got your booking and will call you to confirm." }}</p>{% else %}
+    <form method="post" class="w-form" novalidate>{% csrf_token %}
+      <div class="w-row">
+        <label>{{ L|w:"Date" }}<input name="date" type="date" value="{{ form.date }}" min="{{ min_date }}" max="{{ max_date }}" required>{% if errors.date %}<span class="w-err">{{ errors.date }}</span>{% endif %}</label>
+        <label>{{ L|w:"Time" }}<input name="time" type="time" value="{{ form.time }}" required></label>
+        <label>{{ L|w:"People" }}<input name="people" type="number" min="1" max="50" value="{{ form.people }}" required>{% if errors.people %}<span class="w-err">{{ errors.people }}</span>{% endif %}</label>
+      </div>
+      {% if branches|length > 1 %}<label>{{ L|w:"Branch" }}<select name="branch">{% for b in branches %}<option value="{{ b.pk }}" {% if form.branch == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>{% endif %}
+      {% if errors.branch %}<span class="w-err">{{ errors.branch }}</span>{% endif %}
+      <div class="w-row">
+        <label>{{ L|w:"Your name" }}<input name="name" value="{{ form.name }}" maxlength="150" required>{% if errors.name %}<span class="w-err">{{ errors.name }}</span>{% endif %}</label>
+        <label>{{ L|w:"Phone" }}<input name="phone" type="tel" value="{{ form.phone }}" maxlength="20" required>{% if errors.phone %}<span class="w-err">{{ errors.phone }}</span>{% endif %}</label>
+      </div>
+      <label>{{ L|w:"Anything we should know?" }}<textarea name="notes" rows="3" maxlength="200">{{ form.notes }}</textarea></label>
+      <input name="website" class="w-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="w-btn w-btn-primary">{{ L|w:"Request booking" }}</button>
+    </form>{% endif %}
+  </div>
+  <div class="w-contact-info">
+    {% if phone %}<p class="w-ci">{% icon "phone" %} <a href="tel:{{ phone }}">{{ phone }}</a></p>{% endif %}
+    <h3>{{ L|w:"Opening hours" }}</h3>{% include "website/_hours.html" %}
+  </div>
+</div>
+{% endblock %}
